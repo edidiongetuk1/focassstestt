@@ -1,0 +1,141 @@
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--primary-foreground);
+}
+
+.hero-section {
+  background: linear-gradient(135deg, hsl(155, 70%, 12%), hsl(155, 70%, 22%), hsl(160, 50%, 18%));
+  color: var(--primary-foreground);
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 8vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 42ch;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section-alt {
+  background: hsl(120, 10%, 94%, 0.5);
+}
+
+.announcements-grid,
+.events-grid,
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.announcement-card,
+.event-card,
+.feature-card {
+  padding: 24px;
+  border-radius: var(--radius);
+  position: relative;
+}
+
+.announcement-card h3,
+.event-card h3,
+.feature-card h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.announcement-card p,
+.event-card p,
+.feature-card p {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+.announcement-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #000;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.event-date,
+.event-location {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin: 12px 0;
+}
+
+.feature-card {
+  text-align: center;
+  background: var(--card);
+}
+
+.feature-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 80px 0;
+  }
+
+  .hero-title {
+    margin-bottom: 16px;
+  }
+
+  .announcements-grid,
+  .events-grid,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
